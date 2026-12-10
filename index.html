@@ -326,7 +326,7 @@ button.ib { background: transparent; padding: 0; cursor: pointer; }
 .waitlist-note { font-size: 0.85rem; color: var(--ink-3); }
 .contact-form, .contact-mail { align-self: start; }
 .contact-mail { display: grid; gap: 14px; }
-.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.contact-form .hp, #parent-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 .contact-form label { margin-top: 6px; }
 .contact-form .optional { font-weight: 400; color: var(--ink-3); }
 .contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-height: 52px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--ink); padding: 12px 14px; font: inherit; }
@@ -402,6 +402,11 @@ section.band.alt { background: var(--subtle); }
 .widget-feats b { display: block; color: var(--ink); font-weight: 600; }
 .widget-feats span { color: var(--ink-2); }
 .widget-note { font-size: 0.9rem; color: var(--ink-3); margin: 4px 0 0; }
+/* Foxpace Parent: copy on the left, the sign-up card on the right (stacks on phones via .widget-section). */
+.parent-section { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; }
+.parent-signup { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.parent-signup h3 { margin: 0 0 4px; }
+.band.alt .widget-feats .wf-icon { background: var(--paper-on-alt); }
 .home-phone { justify-self: center; position: relative; }
 .home-phone .screen { background: linear-gradient(165deg, #F6D9C2 0%, #EFC4A6 38%, #D99A78 100%); }
 .wg { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 24px; color: var(--app-ink); display: flex; flex-direction: column; text-align: left; min-width: 0; }
@@ -447,7 +452,7 @@ section.band.alt { background: var(--subtle); }
 .hs-dock { margin-top: auto; margin-bottom: 18px; display: flex; justify-content: space-around; padding: 10px 8px; border-radius: 26px; background: rgba(255,253,248,0.35); }
 .hs-dock img, .hs-dock .hs-app { width: 46px; height: 46px; border-radius: 14px; display: block; }
 .hs-dock .hs-app { background: rgba(255,253,248,0.6); }
-@media (max-width: 860px) { .widget-section { grid-template-columns: minmax(0, 1fr); } .widget-copy { max-width: none; } }
+@media (max-width: 860px) { .widget-section, .parent-section { grid-template-columns: minmax(0, 1fr); } .widget-copy { max-width: none; } }
 @media (max-width: 520px) { .home-screen { padding: 16px; gap: 14px; } .wg-wide { height: auto; min-height: 168px; } .wg-wide .wg-title { font-size: 21px; line-height: 24px; } }
 
 /* Principles */
@@ -850,7 +855,44 @@ footer a { color: var(--ink-2); }
     </div>
   </section>
 
-  <section class="band alt" id="faq">
+  <!-- Foxpace Parent pre-registration: one email at launch, then the address is deleted. Sent through the contact form service (Formward). -->
+  <section class="band alt" id="parent">
+    <div class="wrap widget-section parent-section">
+      <div class="widget-copy">
+        <p class="eyebrow" data-de="Demnächst" data-uk="Незабаром">Coming soon</p>
+        <h2 data-de="Foxpace Parent" data-uk="Foxpace Parent">Foxpace Parent</h2>
+        <p class="lede prose" data-de="Eine eigene App für Eltern und Betreuungspersonen. Sie wird mit dem Foxpace Ihres Kindes verbunden und macht Missionen und Belohnungen klar, vorhersehbar und fair." data-uk="Окремий застосунок для батьків і опікунів. Він поєднується з Foxpace дитини й робить місії та винагороди зрозумілими, передбачуваними й чесними.">A separate app for parents and carers. It links to your child’s Foxpace and makes missions and rewards clear, predictable and fair.</p>
+        <ul class="widget-feats">
+          <li><span class="wf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><b data-de="Missionen vom eigenen Handy planen" data-uk="Плануйте місії зі свого телефона">Plan missions from your phone</b><span data-de="Sie erscheinen im Foxpace Ihres Kindes, die Zahl der Tokens steht von Anfang an dabei." data-uk="Вони з’являються у Foxpace дитини, і кількість токенів видно одразу.">They appear in your child’s Foxpace, with the number of tokens shown up front.</span></div></li>
+          <li><span class="wf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h5"/></svg></span><div><b data-de="Jeder Token hat eine sichtbare Herkunft" data-uk="Видно, звідки кожен токен">Every token has a visible source</b><span data-de="Tokens kommen von erledigten Missionen oder direkt von Ihnen, und Ihr Kind sieht denselben Verlauf. Sie werden nie weggenommen." data-uk="Токени надходять за виконані місії або просто від вас, і дитина бачить ту саму історію. Їх ніколи не забирають.">Tokens come from finished missions or straight from you, and your child sees the same history. They’re never taken away.</span></div></li>
+          <li><span class="wf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg></span><div><b data-de="Ein Shop, den Sie einrichten" data-uk="Крамничка, яку наповнюєте ви">A shop you set up</b><span data-de="Ihr Kind gibt Tokens für Belohnungen aus, die Sie hinzufügen, etwa einen Filmabend. Sie beantworten jede Anfrage." data-uk="Дитина витрачає токени на винагороди, які додаєте ви, наприклад вечір кіно. Ви відповідаєте на кожен запит.">Your child spends tokens on rewards you add, like a movie night. You answer each request.</span></div></li>
+          <li><span class="wf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 20 20 4"/></svg></span><div><b data-de="Der Fokus bleibt privat" data-uk="Фокус залишається приватним">Focus stays private</b><span data-de="Sie sehen erledigte Missionen und Tokens. Nie Fokus-Checks, Pausen oder „Ich komme nicht weiter“." data-uk="Ви бачите виконані місії й токени. Ніколи — перевірки фокусу, паузи чи «Не виходить».">You see finished missions and tokens. Never focus checks, pauses or “I’m stuck”.</span></div></li>
+        </ul>
+        <p class="widget-note prose" data-de="Ohne Konto: Die Handys werden mit einem Code verbunden. Foxpace selbst bleibt für immer kostenlos und funktioniert auch ohne Foxpace Parent." data-uk="Без облікового запису: телефони поєднуються кодом. Сам Foxpace залишається безкоштовним назавжди й працює без Foxpace Parent.">No account: the phones link with a code. Foxpace itself stays free forever and works without Foxpace Parent.</p>
+      </div>
+      <div class="parent-signup">
+        <form class="waitlist-form" id="parent-form" action="https://forms.formward.eu/f/0df33d54-3a74-404a-b687-d5137c20106e" method="post" novalidate>
+          <h3 data-de="Eine E-Mail, sobald es so weit ist" data-uk="Один лист, коли все буде готово">One email when it’s ready</h3>
+          <div class="hp" aria-hidden="true"><label for="parent-gotcha">Leave empty</label><input id="parent-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="topic" value="parent">
+          <label for="parent-email" data-de="E-Mail-Adresse" data-uk="Електронна пошта">Email address</label>
+          <div class="waitlist-row">
+            <input id="parent-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            <button class="btn btn-primary" type="submit" data-de="Benachrichtigen" data-uk="Повідомити мене">Notify me</button>
+          </div>
+          <p class="waitlist-note" data-de="Wir schicken Ihnen eine E-Mail, sobald Foxpace Parent bereit ist, und löschen Ihre Adresse danach. Nur für Erwachsene. &lt;a href=&quot;datenschutz.html&quot;&gt;Datenschutz&lt;/a&gt;" data-uk="Ми надішлемо вам один лист, коли Foxpace Parent буде готовий, а потім видалимо вашу адресу. Лише для дорослих. &lt;a href=&quot;privacy.html&quot;&gt;Конфіденційність&lt;/a&gt;">We’ll send you one email when Foxpace Parent is ready, then delete your address. For adults only. <a href="privacy.html">Privacy</a></p>
+          <p class="waitlist-status" id="parent-status" role="status" hidden></p>
+        </form>
+        <div class="sent-card" id="parent-sent" tabindex="-1" role="status" hidden>
+          <span class="sent-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 id="parent-sent-title"></h3>
+          <p id="parent-sent-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-de="Fragen" data-uk="Питання">Questions</p>
@@ -879,7 +921,7 @@ footer a { color: var(--ink-2); }
         </details>
         <details>
           <summary data-de="Kann ich sehen, was mein Kind gemacht hat?" data-uk="Чи можуть батьки бачити, що робила дитина?">Can a parent see what my child did?</summary>
-          <div><p data-de="Nein. Alles bleibt auf dem Gerät des Kindes." data-uk="Ні. Усе залишається на пристрої дитини.">No. Everything stays on the child's device.</p></div>
+          <div><p data-de="In Foxpace nicht: Alles bleibt auf dem Gerät des Kindes. Mit Foxpace Parent, das bald kommt, sieht ein verbundener Elternteil erledigte Missionen und Tokens, aber nie Fokus-Checks, Pausen oder „Ich komme nicht weiter“." data-uk="У Foxpace — ні: усе залишається на пристрої дитини. З Foxpace Parent, який скоро з’явиться, поєднані батьки бачать виконані місії й токени, але ніколи — перевірки фокусу, паузи чи «Не виходить».">Not in Foxpace: everything stays on the child’s device. With Foxpace Parent, coming soon, a linked parent sees finished missions and tokens, never focus checks, pauses or “I’m stuck”.</p></div>
         </details>
         <details>
           <summary data-de="Was kostet es?" data-uk="Скільки це коштує?">How much does it cost?</summary>
@@ -894,7 +936,7 @@ footer a { color: var(--ink-2); }
   </section>
 
   <!-- Try it on Android + contact, in one place. One-step sign-up: families send their Google account email, we add it to the Play testers list and email the testing link. -->
-  <section class="band join" id="contact">
+  <section class="band alt join" id="contact">
     <div class="wrap">
       <div class="art-disc"><img src="art/fox-looking-up.svg" alt="The Foxpace fox looking up" data-de-alt="Der Foxpace-Fuchs schaut nach oben" data-uk-alt="Лисичка Foxpace дивиться вгору"></div>
       <div class="join-body">
@@ -1047,6 +1089,42 @@ footer a { color: var(--ink-2); }
       chips.forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
     });
   });
+})();
+</script>
+<script>
+// Foxpace Parent pre-registration. Sends only the email address to the contact form service, URL-encoded
+// (Formward answers 503 "busy" to multipart bodies). Without JavaScript the form posts normally.
+(function () {
+  var form = document.getElementById("parent-form"), input = document.getElementById("parent-email"),
+      status = document.getElementById("parent-status"), sent = document.getElementById("parent-sent");
+  var TEXT = {
+    en: { email: "Please enter an email address.", sending: "Sending…", title: "Thank you!",
+          text: "We’ll email you once, when Foxpace Parent is ready.", failed: "Sorry, that didn’t work. Please write to hello@foxpace.de instead." },
+    de: { email: "Bitte geben Sie eine E-Mail-Adresse ein.", sending: "Wird gesendet …", title: "Danke!",
+          text: "Wir schreiben Ihnen einmal, sobald Foxpace Parent bereit ist.", failed: "Das hat leider nicht geklappt. Bitte schreiben Sie an hello@foxpace.de." },
+    uk: { email: "Будь ласка, введіть адресу електронної пошти.", sending: "Надсилаємо…", title: "Дякуємо!",
+          text: "Ми напишемо вам один раз, коли Foxpace Parent буде готовий.", failed: "На жаль, не вдалося. Будь ласка, напишіть на hello@foxpace.de." }
+  };
+  function T() { return TEXT[document.documentElement.lang] || TEXT.en; }
+  function fillSent() { var t = T(); document.getElementById("parent-sent-title").textContent = t.title; document.getElementById("parent-sent-text").textContent = t.text; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = T();
+    status.hidden = false; status.classList.add("is-error");
+    if (!input.value.trim() || !input.checkValidity()) { status.textContent = t.email; input.focus(); return; }
+    status.classList.remove("is-error");
+    var data = new URLSearchParams(new FormData(form));
+    data.append("_subject", "Foxpace Parent: notify me");
+    data.append("language", document.documentElement.lang);
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true; status.textContent = t.sending;
+    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
+      .then(function () { form.reset(); fillSent(); form.hidden = true; status.hidden = true; sent.hidden = false; sent.focus(); })
+      .catch(function () { status.classList.add("is-error"); status.textContent = t.failed; })
+      .then(function () { button.disabled = false; });
+  });
+  window.addEventListener("fp-lang", function () { status.hidden = true; if (!sent.hidden) fillSent(); });
 })();
 </script>
 <script>
