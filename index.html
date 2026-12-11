@@ -158,6 +158,10 @@ a { color: var(--link); text-underline-offset: 3px; }
 .btn-secondary { background: transparent; color: var(--link); border-color: var(--link); }
 .btn-secondary:hover { background: var(--subtle); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Google's official Play badge, one per language (art/google-play-badge-*.png, trimmed to the badge edge).
+   Google's rules: at least 28px high, clear space of a quarter of its height, never recoloured or redrawn. */
+.play-badge { display: inline-block; margin: 14px 0; line-height: 0; border-radius: 8px; }
+.play-badge img { display: block; height: 56px; width: auto; }
 
 /* Hero */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; padding-block: 56px 72px; }
@@ -505,6 +509,7 @@ footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; font-size: 0.92rem; color: var(--ink-3); }
 footer nav { display: flex; gap: 8px 20px; flex-wrap: wrap; }
 footer a { color: var(--ink-2); }
+footer .trademark { flex-basis: 100%; margin: 0; font-size: 0.82rem; }
 
 @media (max-width: 920px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 56px; }
@@ -561,7 +566,7 @@ footer a { color: var(--ink-2); }
         <h1 data-de="Hilfe, bei &lt;span class=&quot;ringed&quot;&gt;einer Sache&lt;/span&gt; zu bleiben, bis sie erledigt ist." data-uk="Щоб &lt;span class=&quot;ringed&quot;&gt;одну справу&lt;/span&gt; доробити до кінця.">Help to stay with <span class="ringed">one thing</span> until it's done.</h1>
         <p class="lede prose" data-de="Foxpace hilft Kindern, eine Aufgabe zu beginnen, dabeizubleiben und sie abzuschließen. Es fragt behutsam nach und hilft, wenn sie nicht weiterkommen." data-uk="Foxpace допомагає дітям почати справу, залишатися з нею і завершити її. Він м’яко перевіряє, як справи, і допомагає, коли не виходить.">Foxpace helps children start a task, stay with it and finish it. It checks in gently and helps when they're stuck.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.foxpace" data-de="Bei Google Play laden" data-uk="Завантажити з Google Play">Get it on Google Play</a>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=app.foxpace"><img src="art/google-play-badge-en.png" data-de-src="art/google-play-badge-de.png" data-uk-src="art/google-play-badge-uk.png" alt="Get it on Google Play" data-de-alt="Jetzt bei Google Play" data-uk-alt="Завантажити з Google Play" width="564" height="168"></a>
         </div>
         <ul class="promises" aria-label="Privacy" data-de-aria-label="Datenschutz" data-uk-aria-label="Конфіденційність">
           <li data-de="Funktioniert komplett offline" data-uk="Працює повністю офлайн">Works fully offline</li>
@@ -942,7 +947,7 @@ footer a { color: var(--ink-2); }
       <div class="join-body">
         <h2 data-de="Foxpace für Android" data-uk="Foxpace для Android">Get Foxpace for Android</h2>
         <p class="lede prose" data-de="Foxpace gibt es bei Google Play in Deutschland, Österreich und der Ukraine. Installieren Sie es auf dem Android-Gerät Ihres Kindes. Es ist kostenlos und braucht kein Konto." data-uk="Foxpace є в Google Play у Німеччині, Австрії та Україні. Встановіть його на Android-телефон дитини. Він безкоштовний і не потребує облікового запису.">Foxpace is on Google Play in Germany, Austria and Ukraine. Install it on your child’s Android phone. It’s free and needs no account.</p>
-        <div class="actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.foxpace" data-de="Bei Google Play laden" data-uk="Завантажити з Google Play">Get it on Google Play</a></div>
+        <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=app.foxpace"><img src="art/google-play-badge-en.png" data-de-src="art/google-play-badge-de.png" data-uk-src="art/google-play-badge-uk.png" alt="Get it on Google Play" data-de-alt="Jetzt bei Google Play" data-uk-alt="Завантажити з Google Play" width="564" height="168"></a></div>
         <p class="muted prose" data-de="Fragen oder Rückmeldungen? Nutzen Sie das Formular oder schreiben Sie an &lt;a href=&quot;mailto:hello@foxpace.de&quot;&gt;hello@foxpace.de&lt;/a&gt;." data-uk="Маєте питання чи відгук? Скористайтеся формою або напишіть на &lt;a href=&quot;mailto:hello@foxpace.de&quot;&gt;hello@foxpace.de&lt;/a&gt;.">Questions or feedback? Use the form or write to <a href="mailto:hello@foxpace.de">hello@foxpace.de</a>.</p>
           <!-- Shown while the form service isn't connected (data-endpoint is empty). -->
           <div class="contact-mail" id="contact-mail" hidden>
@@ -1008,6 +1013,7 @@ footer a { color: var(--ink-2); }
       <a href="terms.html" data-de="Nutzungsbedingungen" data-uk="Умови використання" data-de-href="nutzungsbedingungen.html">Terms of use</a>
       <a href="impressum.html" data-de="Impressum" data-uk="Вихідні дані">Legal notice</a>
     </nav>
+    <p class="trademark" data-de="Google Play und das Google Play-Logo sind Marken von Google LLC." data-uk="Google Play і логотип Google Play є товарними знаками Google LLC.">Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 
@@ -1017,7 +1023,7 @@ footer a { color: var(--ink-2); }
 // so the legal pages open in the same language. A text or attribute without a Ukrainian version stays English.
 (function () {
   var root = document.documentElement;
-  var ATTRS = ["aria-label", "alt", "title", "href"];
+  var ATTRS = ["aria-label", "alt", "title", "href", "src"];
   function apply(lang) {
     root.lang = lang;
     document.querySelectorAll("[data-de]").forEach(function (el) {
