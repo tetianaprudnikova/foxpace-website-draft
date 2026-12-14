@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="art/app-icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foxpace Parent Privacy Policy</title>
+<style>
+/* Fonts are served from this website (fonts/), not from Google. App fonts, SIL Open Font License (fonts/OFL-*.txt). */
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-600.woff2") format("woff2"); }
+:root {
+  --canvas: #FFF9F2; --surface: #FFFDF8; --subtle: #F3EADF; --ink: #2E241F; --ink-2: #6F5E54; --ink-3: #8F7B6E;
+  --line: #D8C8BA; --link: #C35427; --tbd-bg: #FFF1D6; --tbd-ink: #7A4A00;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --canvas: #1C1612; --surface: #261E19; --subtle: #30261F; --ink: #F5EBE1; --ink-2: #CDBBAD; --ink-3: #A8968A;
+    --line: #4A3C33; --link: #F0A06A; --tbd-bg: #3A2C14; --tbd-ink: #F5CF8A; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { background: var(--canvas); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #E97832; outline-offset: 3px; border-radius: 4px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 28px; }
+.back, .lang-link { font-weight: 600; font-size: 0.95rem; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); margin: 0 0 8px; }
+h3 { font-size: 1.08rem; margin: 26px 0 8px; font-weight: 600; }
+h2 { font-size: 1.35rem; margin: 40px 0 10px; }
+p, ul { margin: 0 0 14px; max-width: 65ch; }
+ul { padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+.meta { color: var(--ink-3); font-size: 0.95rem; }
+.draft { background: var(--tbd-bg); color: var(--tbd-ink); border-radius: 10px; padding: 14px 16px; margin: 20px 0 28px; font-size: 0.95rem; }
+.tbd { display: inline-block; background: var(--tbd-bg); color: var(--tbd-ink); border: 1px dashed currentColor; border-radius: 6px; padding: 0 7px; font-size: 0.85rem; font-weight: 500; }
+.short { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.short h2 { margin-top: 0; }
+.short ul { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--ink-2); font-size: 0.85rem; letter-spacing: 0.02em; }
+.muted { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← Back to Foxpace</a>
+    <a class="lang-link" href="parent-datenschutz.html" lang="de" hreflang="de">Deutsch</a>
+  </div>
+<h1>Privacy policy for Foxpace Parent on the web</h1>
+  <p class="meta">Last updated: 14 December 2026</p>
+
+  <p>This page is about Foxpace Parent at parent.foxpace.de. It is in an early test. The Foxpace app for children and this website have their own <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>There’s no account, email address or password.</li>
+    <li>What you type is kept in your browser.</li>
+    <li>If you link a child’s Foxpace, the two send each other data through our relay server. It’s encrypted before it leaves, and we can’t read it.</li>
+    <li>No ads, no tracking, no analytics and no cookies.</li>
+  </ul>
+
+  <h2>Who is responsible</h2>
+  <p>The person responsible for data protection (the “controller” under the GDPR) is Tetiana Prudnikova, c/o GAM, Pappelallee 64, 10437 Berlin, Germany. Email: <a href="mailto:hello@foxpace.de">hello@foxpace.de</a>.</p>
+
+  <h2>What stays in your browser</h2>
+  <ul>
+    <li>Your name.</li>
+    <li>Your children’s nicknames, their missions, shop items, tokens, history and requests.</li>
+    <li>Your settings.</li>
+    <li>If you link a child’s Foxpace: the keys that protect the data and what’s needed to connect.</li>
+  </ul>
+  <p>This is kept in your browser’s own storage, not in cookies. It’s strictly necessary for the app you asked for (§ 25(2) no. 2 TDDDG). Browser storage is less protected than a phone’s secure storage: someone who can use this browser can see the data.</p>
+
+  <h2>What is sent when you link a child’s Foxpace</h2>
+  <p>Linking currently works only with a test version of Foxpace. The version on Google Play can’t link yet.</p>
+  <h3>From you to the child’s Foxpace</h3>
+  <ul>
+    <li>Your name.</li>
+    <li>Missions you plan: name, tokens, days and times.</li>
+    <li>Shop items: name, price and picture.</li>
+    <li>Tokens you give, with your note if you add one.</li>
+    <li>Your answers to requests, and when you mark an item as used.</li>
+  </ul>
+  <h3>From the child’s Foxpace to you</h3>
+  <ul>
+    <li>Finished missions that you sent: name, tokens, planned time and finishing time.</li>
+    <li>Shop requests, tokens spent or returned, and whether an item was used.</li>
+  </ul>
+  <p>Focus checks, pauses, “I’m stuck” and the child’s own missions are never sent. The nickname you type for your child stays in your browser.</p>
+
+  <h2>The relay server</h2>
+  <p>The relay runs on Cloudflare Workers. Cloudflare, Inc. (USA) processes data for us under its data processing addendum (Art. 28 GDPR). Stored data is kept in the EU.</p>
+  <p>Everything listed above is encrypted on the sending device. The relay can see random ID numbers for devices and links, which of them belong together, when messages arrive and how big they are. We don’t keep IP addresses, browser details or request logs on the relay.</p>
+  <ul>
+    <li>A message is deleted once the other side has received it, or after 30 days.</li>
+    <li>An encrypted copy of the latest history may be kept until it is replaced or the link is deleted.</li>
+    <li>Unlinking from the child’s phone, or 180 days without use, deletes the link and its data. The link’s ID number and the time of unlinking are kept for another 30 days.</li>
+  </ul>
+
+  <h2>Hosting</h2>
+  <p>The web app is delivered by Cloudflare Pages. When you open it, Cloudflare processes technical data, including your IP address, to deliver the page and keep it secure. If something fails to load, your browser may send Cloudflare a short error report. We don’t read or keep access logs; Cloudflare may show us combined figures, such as the number of requests.</p>
+  <p>Requests can pass through Cloudflare data centres outside the EU before they reach EU storage, and Cloudflare may process technical data there, including in the USA. Cloudflare is certified under the EU–US Data Privacy Framework, for which the European Commission has issued an adequacy decision (Art. 45 GDPR).</p>
+
+  <h2>Why we may process this</h2>
+  <ul>
+    <li>Your data: to provide the app you asked for (Art. 6(1)(b) GDPR).</li>
+    <li>Data about your child that you enter or receive: our and your legitimate interest in running the features you chose (Art. 6(1)(f) GDPR).</li>
+    <li>Hosting and security: our legitimate interest in an app that works and is secure (Art. 6(1)(f) GDPR).</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Foxpace Parent is for parents and carers, not for children. Please use a nickname for your child, and don’t type health details into mission names or notes.</p>
+
+  <h2>Deleting data</h2>
+  <ul>
+    <li><strong>Settings › Delete all data</strong> removes everything from your browser and asks the relay to remove your link.</li>
+    <li>If you clear your browser’s data instead, also unlink on the child’s phone: <strong>Settings › Parent link › Unlink</strong>. Otherwise the link stays on the relay until it has been unused for 180 days.</li>
+    <li>Your browser may delete the data by itself. Then you start again and link again.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>Under the GDPR you have the right to ask what personal data we hold about you (Art. 15), have it corrected or deleted (Art. 16 and 17), have its use restricted (Art. 18), receive it in a common format (Art. 20) and object to its use where we rely on legitimate interest (Art. 21). Write to <a href="mailto:hello@foxpace.de">hello@foxpace.de</a>. We can’t read the content on the relay and don’t know who is behind an ID number, so the quickest way to delete it is in the app.</p>
+  <p>You can also complain to a data protection authority (Art. 77 GDPR). The one responsible for us is the Berlin Commissioner for Data Protection and Freedom of Information, Alt-Moabit 59–61, 10555 Berlin, <a href="https://www.datenschutz-berlin.de">datenschutz-berlin.de</a>.</p>
+  <p>We don’t use automated decision-making or profiling.</p>
+
+  <h2>Changes</h2>
+  <p>If Foxpace Parent changes how it handles data, we’ll update this page and the date at the top before the change takes effect.</p>
+  <p class="meta" style="margin-top:48px"><a href="./">Foxpace</a> · <a href="impressum.html">Legal notice (Impressum)</a> · <a href="parent-datenschutz.html" lang="de">Deutsch</a></p>
+</div>
+</body>
+</html>
